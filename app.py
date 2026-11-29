@@ -8,8 +8,10 @@ app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE_DIR, "expenses.db")
 
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs"), exist_ok=True)
+
 logging.basicConfig(
-    filename="expense_tracker/logs/app.log",
+    filename=os.path.join(os.path.dirname(os.path.abspath(__file__)), "logs", "app.log"),
     level=logging.INFO,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
