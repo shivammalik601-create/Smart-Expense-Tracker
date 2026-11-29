@@ -1,10 +1,12 @@
+import os
 from flask import Flask, request, jsonify, render_template
 import sqlite3
 import logging
 from datetime import date
 
 app = Flask(__name__)
-DB = "expense_tracker/expenses.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB = os.path.join(BASE_DIR, "expenses.db")
 
 logging.basicConfig(
     filename="expense_tracker/logs/app.log",
@@ -138,3 +140,17 @@ def update_transaction(transaction_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
+
+# Initialize database automatically
+with sqlite3.connect(DB) as conn:
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS transactions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            amount REAL NOT NULL,
+            category TEXT NOT NULL,
+            transaction_type TEXT NOT NULL,
+            date TEXT NOT NULL
+        )
+    """)
